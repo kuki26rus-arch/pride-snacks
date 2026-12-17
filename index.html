@@ -47,6 +47,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="catalog.js"></script>
 
 <style>
   :root { --safe-b: env(safe-area-inset-bottom, 0px); }
@@ -69,6 +70,19 @@
 
   .card-img { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
   .group:hover .card-img { transform: scale(1.07); }
+
+  /* Панель выбора прайсов и контрагентов в шапке */
+  #pricingSelector {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .35s ease;
+  }
+  #pricingSelector.open {
+    grid-template-rows: 1fr;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #pricingSelector { transition: none; }
+  }
 
   /* Панель корзины: bottom-sheet на мобильных, боковая панель на десктопе */
   #cartPanel {
@@ -138,15 +152,38 @@
         <button id="searchClear" class="absolute right-2.5 hidden h-6 w-6 grid place-items-center rounded-full bg-ink-500 text-slate-400 hover:text-white" aria-label="Очистить">×</button>
       </label>
 
-      <button id="priceBtn" class="hidden shrink-0 items-center gap-2 rounded-xl border border-accent-500/50 bg-accent-500/10 px-4 py-2.5 text-[13px] font-bold text-accent-300 transition hover:bg-accent-500/20 md:flex">
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
-        Заказать прайс-лист
+      <button id="priceBtn" type="button" aria-controls="pricingSelector" aria-expanded="false" class="flex shrink-0 items-center gap-2 rounded-xl border border-accent-500/50 bg-accent-500/10 px-3 py-2.5 text-[13px] font-bold text-accent-300 transition hover:bg-accent-500/20">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        <span class="sr-only sm:not-sr-only">Вход для оптовиков</span><span aria-hidden="true" class="sm:hidden">Оптовикам</span>
       </button>
 
       <button id="cartBtnTop" class="relative hidden h-11 w-11 shrink-0 place-items-center rounded-xl border border-ink-500 bg-ink-700 text-slate-200 transition hover:border-accent-500/60 hover:text-accent-400 sm:grid" aria-label="Корзина">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 2H2"/></svg>
         <span id="cartCountTop" class="absolute -right-1.5 -top-1.5 hidden min-w-[20px] rounded-full bg-accent-500 px-1.5 text-[11px] font-black leading-[20px] text-ink-900">0</span>
       </button>
+    </div>
+
+    <!-- БЛОК ПЕРЕКЛЮЧЕНИЯ ПРАЙСОВ И КОНТРАГЕНТОВ (по умолчанию скрыт для обычных гостей) -->
+    <div id="pricingSelector" inert>
+      <div class="min-h-0 overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-ink-500/70 py-3">
+      <!-- 5 прайсов -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-[12px] font-bold text-slate-400 mr-1">Оптовый прайс:</span>
+        <button data-tier="1" class="tier-btn rounded-lg border border-ink-500 bg-ink-700 px-3 py-1.5 text-[12px] font-semibold text-slate-300 transition hover:border-accent-500/40">Прайс №1</button>
+        <button data-tier="2" class="tier-btn rounded-lg border border-ink-500 bg-ink-700 px-3 py-1.5 text-[12px] font-semibold text-slate-300 transition hover:border-accent-500/40">Прайс №2</button>
+        <button data-tier="3" class="tier-btn rounded-lg border border-ink-500 bg-ink-700 px-3 py-1.5 text-[12px] font-semibold text-slate-300 transition hover:border-accent-500/40">Прайс №3</button>
+        <button data-tier="4" class="tier-btn rounded-lg border border-ink-500 bg-ink-700 px-3 py-1.5 text-[12px] font-semibold text-slate-300 transition hover:border-accent-500/40">Прайс №4</button>
+        <button data-tier="5" class="tier-btn rounded-lg border border-accent-500/50 bg-accent-500/20 px-3 py-1.5 text-[12px] font-bold text-accent-300 transition">Прайс №5</button>
+      </div>
+      <!-- 2 тестовых контрагента -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-[12px] font-bold text-slate-400 mr-1">Контрагент:</span>
+        <button data-client="hmelnoy" class="client-btn rounded-lg border border-ink-500 bg-ink-700 px-3 py-1.5 text-[12px] font-semibold text-slate-300 transition hover:border-accent-500/40">Магазин Хмельной</button>
+        <button data-client="penniy" class="client-btn rounded-lg border border-ink-500 bg-ink-700 px-3 py-1.5 text-[12px] font-semibold text-slate-300 transition hover:border-accent-500/40">Сеть Пенный Двор</button>
+      </div>
+      </div>
+      </div>
     </div>
   </div>
 </header>

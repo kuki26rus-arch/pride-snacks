@@ -14,71 +14,126 @@ const CONFIG = {
   STORAGE_KEY: 'pride_cart_v1'
 };
 
-/* ------------------------------- Категории ------------------------------ */
+/* -------------------------------- Товары и категории из catalog.json -------------------------------- */
+if (!window.CATALOG_DATA || !Array.isArray(window.CATALOG_DATA) || window.CATALOG_DATA.length === 0) {
+  console.warn('window.CATALOG_DATA not found or empty! Please ensure catalog.js is included before app.js.');
+}
+
+const rawCatalog = (window.CATALOG_DATA && Array.isArray(window.CATALOG_DATA) && window.CATALOG_DATA.length > 0)
+  ? window.CATALOG_DATA
+  : [];
+
+// Массивы тематических фотографий (по 3-4 разных варианта для чередования)
+const PHOTO_SETS = {
+  fish: [
+    'Salted dried anchovies in a small stoneware bowl',
+    'Fine golden shredded dried squid strips on dark slate',
+    'Thin amber smoked salmon jerky slices on a wooden board'
+  ],
+  bread: [
+    'Crunchy garlic rye bread crouton sticks with salt flakes',
+    'Roasted salted peanuts in a rustic ceramic bowl',
+    'Split shell pistachios scattered across a walnut board',
+    'Golden ridged potato chips in a shallow enamel bowl'
+  ],
+  meat: [
+    'Peppered beef jerky strips on dark parchment',
+    'Thin smoked snack sausages neatly stacked on an oak board',
+    'Paprika dusted chicken jerky chips in a small ceramic dish'
+  ],
+  cheese: [
+    'Golden smoked braided chechil string cheese on a cutting board',
+    'Slender ivory string cheese sticks in a handmade ceramic dish',
+    'Crisp baked cheddar cheese bites on a slate platter'
+  ],
+  kids: [
+    'Colorful translucent fruit gummy bears in a glass bowl',
+    'Striped round fruit lollipops arranged on pastel paper',
+    'Assorted miniature milk chocolate candies with colorful sugar shells'
+  ],
+  other: [
+    'Small salted pretzel twists in a terracotta dish',
+    'Crispy sesame snack crackers on a wooden board',
+    'Bowls of crunchy corn puffs and roasted snack mix'
+  ]
+};
+
+function productPhoto(category, index) {
+  const scenes = PHOTO_SETS[category];
+  return imageUrl(scenes[index % scenes.length] + ', close-up commercial food photography, warm side lighting, sharp texture, no text or packaging', 'square');
+}
+
+// Улучшенная классификация товаров по вкладкам категорий с учетом ключевых слов
 const CATEGORIES = [
-  { id: 'fish',   name: 'Рыбные снеки' },
-  { id: 'meat',   name: 'Мясные закуски' },
-  { id: 'bread',  name: 'Гренки и орехи' },
+  { id: 'fish', name: 'Рыбные снеки' },
+  { id: 'meat', name: 'Мясные закуски' },
+  { id: 'bread', name: 'Гренки и орехи' },
   { id: 'cheese', name: 'Сырные снеки' },
-  { id: 'kids',   name: 'Детские сладости (шоубоксы)' }
+  { id: 'kids', name: 'Детские сладости (шоубоксы)' },
+  { id: 'other', name: 'Другие закуски' }
 ];
 
-/* -------------------------------- Товары --------------------------------
-   price  — оптовая цена за единицу фасовки, ₽
-   weight — вес единицы фасовки, кг
-   margin — наценка к опту, % (используется для бейджа и оценки розничной выручки)
-   ------------------------------------------------------------------------ */
-const PRODUCTS = [
-  // Рыбные снеки
-  { id: 'f1', cat: 'fish', name: 'Лещ вяленый «К пиву»', unit: 'Пакет 1 кг', price: 690, weight: 1, margin: 95, tag: 'Хит',
-    img: 'assets/products/f1.jpg' },
-  { id: 'f2', cat: 'fish', name: 'Анчоус сушёный солёный', unit: 'Пакет 0,5 кг', price: 420, weight: 0.5, margin: 110,
-    img: 'assets/products/f2.jpg' },
-  { id: 'f3', cat: 'fish', name: 'Филе сельди холодного копчения', unit: 'Пакет 1 кг', price: 850, weight: 1, margin: 80,
-    img: 'assets/products/f3.jpg' },
-  { id: 'f4', cat: 'fish', name: 'Кальмар сушёный, полоски', unit: 'Пакет 0,5 кг', price: 590, weight: 0.5, margin: 105,
-    img: 'assets/products/f4.jpg' },
-
-  // Мясные закуски
-  { id: 'm1', cat: 'meat', name: 'Колбаски сыровяленые «Пивные»', unit: 'Пакет 1 кг', price: 1120, weight: 1, margin: 70, tag: 'Хит',
-    img: 'https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&w=600&q=80' },
-  { id: 'm2', cat: 'meat', name: 'Крылышки куриные копчёные', unit: 'Пакет 1 кг', price: 480, weight: 1, margin: 130,
-    img: 'https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=600&q=80' },
-  { id: 'm3', cat: 'meat', name: 'Свиные уши копчёные', unit: 'Пакет 0,5 кг', price: 390, weight: 0.5, margin: 125,
-    img: 'https://images.unsplash.com/photo-1603048297172-c92544798d5e?auto=format&fit=crop&w=600&q=80' },
-  { id: 'm4', cat: 'meat', name: 'Джерки из говядины Classic', unit: 'Пакет 0,3 кг', price: 990, weight: 0.3, margin: 90,
-    img: 'https://images.unsplash.com/photo-1593504049359-74330189a345?auto=format&fit=crop&w=600&q=80' },
-
-  // Гренки и орехи
-  { id: 'b1', cat: 'bread', name: 'Гренки ржаные чесночные', unit: 'Пакет 1 кг', price: 240, weight: 1, margin: 160, tag: 'Хит',
-    img: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80' },
-  { id: 'b2', cat: 'bread', name: 'Сухарики «Ассорти», 12 вкусов', unit: 'Пакет 1 кг', price: 190, weight: 1, margin: 180,
-    img: 'https://images.unsplash.com/photo-1599490659213-e2b9527bb087?auto=format&fit=crop&w=600&q=80' },
-  { id: 'b3', cat: 'bread', name: 'Арахис солёный обжаренный', unit: 'Пакет 1 кг', price: 320, weight: 1, margin: 140,
-    img: 'https://images.unsplash.com/photo-1527324688101-046659a0ecc6?auto=format&fit=crop&w=600&q=80' },
-  { id: 'b4', cat: 'bread', name: 'Микс орехов к пиву', unit: 'Пакет 1 кг', price: 560, weight: 1, margin: 105,
-    img: 'https://images.unsplash.com/photo-1536591376356-974442f41214?auto=format&fit=crop&w=600&q=80' },
-
-  // Сырные снеки
-  { id: 'c1', cat: 'cheese', name: 'Сыр «Косичка» копчёный', unit: 'Пакет 1 кг', price: 780, weight: 1, margin: 85, tag: 'Хит',
-    img: 'https://images.unsplash.com/photo-1552767059-ce182ead6c1b?auto=format&fit=crop&w=600&q=80' },
-  { id: 'c2', cat: 'cheese', name: 'Сырные шарики с паприкой', unit: 'Пакет 0,5 кг', price: 450, weight: 0.5, margin: 120,
-    img: 'https://images.unsplash.com/photo-1566478431373-7821e93ee6b2?auto=format&fit=crop&w=600&q=80' },
-  { id: 'c3', cat: 'cheese', name: 'Чипсы сырные с травами', unit: 'Пакет 0,8 кг', price: 520, weight: 0.8, margin: 115,
-    img: 'https://images.unsplash.com/photo-1619531043551-33966969578b?auto=format&fit=crop&w=600&q=80' },
-  { id: 'c4', cat: 'cheese', name: 'Сырная тарелка мини (набор)', unit: 'Набор 6×150 г', price: 640, weight: 0.9, margin: 95,
-    img: 'https://images.unsplash.com/photo-1485962391905-dc37bb3ac4d4?auto=format&fit=crop&w=600&q=80' },
-
-  // Детские сладости (шоубоксы)
-  { id: 'k1', cat: 'kids', name: 'Шоубокс «Сладкая радуга», мармелад', unit: 'Шоубокс 24 шт.', price: 1440, weight: 0.6, margin: 100, tag: 'Новинка',
-    img: 'https://images.unsplash.com/photo-1581798459219-318e76aecc7b?auto=format&fit=crop&w=600&q=80' },
-  { id: 'k2', cat: 'kids', name: 'Шоубокс «Чупа-микс», леденцы', unit: 'Шоубокс 24 шт.', price: 1290, weight: 0.55, margin: 120,
-    img: 'https://images.unsplash.com/photo-1575224300306-1b8da36134ec?auto=format&fit=crop&w=600&q=80' },
-  { id: 'k3', cat: 'kids', name: 'Шоубокс «Шоколадные яйца»', unit: 'Шоубокс 20 шт.', price: 1680, weight: 0.8, margin: 90,
-    img: 'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=600&q=80' },
-  { id: 'k4', cat: 'kids', name: 'Шоубокс «Жевательные паучки»', unit: 'Шоубокс 24 шт.', price: 1350, weight: 0.6, margin: 110,
-    img: 'https://images.unsplash.com/photo-1499195333224-3ce974eecfb4?auto=format&fit=crop&w=600&q=80' }
+const CATEGORY_RULES = [
+  ['kids', /мармелад|жвач|жевательн|конфет|леден(?:ец|ц)|шоколад|шоу[ -]?бокс|драже|желейн|карамел|чупа|киндер|love is|chunga|детск|кассов/],
+  ['bread', /грен(?:к|ок)|сухар|кириеш|орех|арахис|фисташ|миндал|фундук|кешью|кукуруз/],
+  ['fish', /рыб|кальмар|анчоус|лещ|вобл|паутинк|лосос|щук|икр[аыуя]|камбал|тун(?:ец|ц)|полосатик|путассу|кою|осьминог|кревет|горбуш|минта[йя]|корюш|ставрид|тарань/],
+  ['meat', /мяс|колбас|джерк|jerky|куриц|курин|свин|говяж|говядин|индей|бастурм|суджук|салями|кабанос|сосиск|балык|карбонад|охотничь/],
+  ['cheese', /чечил|косичк|сулугуни|(?:^|[^а-я])сыр(?:$|[^а-я]|н|[аоуы](?:$|[^а-я]))/],
+  ['bread', /чипс/]
 ];
+
+function mapCategory(category, title) {
+  for (const value of [title, category]) {
+    const text = String(value || '').toLowerCase().replace(/ё/g, 'е');
+    // Вкусовая добавка не определяет тип: «чипсы со вкусом сыра».
+    const base = text.split(/\s+(?:со? вкусом|с ароматом|со?\s)/)[0].trim();
+    const rule = CATEGORY_RULES.find(([, pattern]) => pattern.test(base)) ||
+      CATEGORY_RULES.find(([, pattern]) => pattern.test(text));
+    if (rule) return rule[0];
+  }
+  return 'other';
+}
+
+const PRODUCTS = rawCatalog.map((item, idx) => {
+  const id = 'p' + (idx + 1);
+  const title = item.title || item.name || 'Товар #' + (idx + 1);
+  const catCode = mapCategory(item.category, title);
+  
+  let basePrice = Number(item.price) || Number(item.price_5) || 500;
+  
+  let p1 = Number(item.price_1) || Math.round(basePrice * 0.78);
+  let p2 = Number(item.price_2) || Math.round(basePrice * 0.85);
+  let p3 = Number(item.price_3) || Math.round(basePrice * 0.90);
+  let p4 = Number(item.price_4) || Math.round(basePrice * 0.95);
+  let p5 = Number(item.price_5) || basePrice;
+
+  if (!p5 || p5 <= 0) p5 = 600;
+  if (!p1) p1 = Math.round(p5 * 0.78);
+  if (!p2) p2 = Math.round(p5 * 0.85);
+  if (!p3) p3 = Math.round(p5 * 0.90);
+  if (!p4) p4 = Math.round(p5 * 0.95);
+
+  const img = productPhoto(catCode, idx);
+  
+  return {
+    id: id,
+    cat: catCode,
+    name: title,
+    unit: 'Упаковка / фасовка',
+    prices: {
+      1: p1,
+      2: p2,
+      3: p3,
+      4: p4,
+      5: p5
+    },
+    price: p5,
+    weight: 0.5,
+    margin: 100,
+    tag: idx < 10 ? 'Хит' : '',
+    img: img
+  };
+});
 
 /* ------------------------------ Telegram WebApp ------------------------------ */
 const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
@@ -110,7 +165,7 @@ const kg = (n) => (Math.round(n * 100) / 100).toLocaleString('ru-RU') + ' кг';
 
 function imageUrl(prompt, size) {
   if (prompt.startsWith('http') || prompt.startsWith('assets/')) return prompt;
-  return '/api/ide/v1/text_to_image?prompt=' + encodeURIComponent(prompt) + '&image_size=' + (size || 'square');
+  return 'https://core-normal.traeapi.us/api/ide/v1/text_to_image?prompt=' + encodeURIComponent(prompt) + '&image_size=' + (size || 'square');
 }
 
 let toastTimer = null;
@@ -144,8 +199,46 @@ const state = {
   category: 'all',
   query: '',
   cart: loadCart(),   // { productId: qty }
-  lastOrderText: ''
+  lastOrderText: '',
+  priceTier: 5,       // по умолчанию обычный гость видит только базовый Прайс №5 (100%)
+  clientType: null    // null | 'hmelnoy' | 'penniy'
 };
+
+/* Настройки прайсов: Прайс №5 = 100%, Прайс №4 = -5%, Прайс №3 = -10%, Прайс №2 = -15%, Прайс №1 = -22% */
+const PRICE_TIERS = {
+  5: { name: 'Прайс №5 (Базовый)', multiplier: 1.00 },
+  4: { name: 'Прайс №4 (-5%)', multiplier: 0.95 },
+  3: { name: 'Прайс №3 (-10%)', multiplier: 0.90 },
+  2: { name: 'Прайс №2 (-15%)', multiplier: 0.85 },
+  1: { name: 'Прайс №1 (-22%)', multiplier: 0.78 }
+};
+
+/* Предустановленные тестовые контрагенты */
+const TEST_CLIENTS = {
+  hmelnoy: {
+    name: 'Магазин Хмельной',
+    address: 'г. Москва, ул. Тверская, д. 15',
+    phone: '+7 (999) 111-22-33',
+    tier: 3,
+    comment: 'Срочная доставка до 12:00'
+  },
+  penniy: {
+    name: 'Сеть Пенный Двор',
+    address: 'г. Санкт-Петербург, Невский пр., д. 48',
+    phone: '+7 (999) 444-55-66',
+    tier: 1,
+    comment: 'Оплата по счёту с отсрочкой'
+  }
+};
+
+/* Получить актуальную цену товара с учетом текущего прайса */
+function getProductPrice(p) {
+  if (p.prices && p.prices[state.priceTier]) {
+    return p.prices[state.priceTier];
+  }
+  const tier = PRICE_TIERS[state.priceTier] || PRICE_TIERS[5];
+  return Math.round(p.price * tier.multiplier);
+}
 
 let panelView = 'cart';   // 'cart' | 'success' — что показывать в панели корзины
 
@@ -170,20 +263,23 @@ function cartLines() {
   return Object.keys(state.cart).map((id) => {
     const p = findProduct(id);
     const qty = state.cart[id];
-    return { p, qty, sum: p.price * qty, weight: p.weight * qty };
+    const currentPrice = getProductPrice(p);
+    return { p, qty, sum: currentPrice * qty, weight: p.weight * qty, currentPrice };
   }).filter((l) => l.p);
 }
 
 function cartTotals() {
   const lines = cartLines();
-  let total = 0, weight = 0, retail = 0, units = 0;
+  let total = 0, weight = 0, retail = 0, units = 0, baseTotal = 0;
   lines.forEach((l) => {
     total += l.sum;
     weight += l.weight;
     retail += l.sum * (1 + l.p.margin / 100);
     units += l.qty;
+    baseTotal += l.p.price * l.qty;
   });
-  return { lines, total, weight, retail, positions: lines.length, units };
+  const savings = Math.max(0, baseTotal - total);
+  return { lines, total, weight, retail, positions: lines.length, units, baseTotal, savings };
 }
 
 /* ---------------------------------- Рендер --------------------------------- */
@@ -192,6 +288,7 @@ function renderCategories() {
   const items = [{ id: 'all', name: 'Все товары' }].concat(CATEGORIES);
   box.innerHTML = items.map((c) => {
     const count = c.id === 'all' ? PRODUCTS.length : PRODUCTS.filter((p) => p.cat === c.id).length;
+    if (c.id !== 'all' && !count) return '';
     const active = state.category === c.id && !state.query;
     return '<button data-cat="' + c.id + '" class="shrink-0 whitespace-nowrap rounded-xl border px-3.5 py-2 text-[13px] font-bold transition ' +
       (active ? 'chip-active' : 'border-ink-500 bg-ink-700/60 text-slate-300 hover:border-accent-500/50 hover:text-accent-300') + '">' +
@@ -223,8 +320,16 @@ function productCardHTML(p) {
   const marginClass = p.margin >= 130 ? 'text-emerald-300 border-emerald-400/30 bg-emerald-400/10'
     : p.margin >= 100 ? 'text-accent-300 border-accent-500/35 bg-accent-500/10'
       : 'text-slate-300 border-ink-400 bg-ink-900/80';
+  const currentPrice = getProductPrice(p);
+  const basePrice = p.price;
+  const hasDiscount = currentPrice < basePrice;
+  
+  const priceDisplay = hasDiscount
+    ? '<div class="flex items-baseline gap-1.5"><p class="text-[16px] font-black leading-none text-accent-400">' + money(currentPrice) + '</p><span class="text-[11px] font-bold text-slate-500 line-through">' + money(basePrice) + '</span></div>'
+    : '<p class="text-[16px] font-black leading-none text-accent-400">' + money(currentPrice) + '</p>';
+
   const perKg = p.unit.indexOf('Шоубокс') === 0 || p.unit.indexOf('Набор') === 0
-    ? '' : '<p class="text-[10.5px] text-slate-500">' + money(p.price / p.weight) + ' / кг</p>';
+    ? '' : '<p class="text-[10.5px] text-slate-500">' + money(currentPrice / p.weight) + ' / кг</p>';
 
   return '<article class="fade-up group relative flex flex-col overflow-hidden rounded-2xl border border-ink-500/70 bg-ink-800/70 shadow-card transition hover:border-accent-500/40">' +
     '<div class="relative aspect-square overflow-hidden bg-ink-700">' +
@@ -237,7 +342,7 @@ function productCardHTML(p) {
       '<p class="mt-1 text-[11.5px] text-slate-400">' + p.unit + '</p>' +
       '<div class="mt-auto flex items-end justify-between gap-2 pt-3">' +
         '<div>' +
-          '<p class="text-[16px] font-black leading-none text-accent-400">' + money(p.price) + '</p>' +
+          priceDisplay +
           perKg +
         '</div>' +
         '<div data-qty="' + p.id + '">' + qtyControlHTML(p) + '</div>' +
@@ -297,7 +402,7 @@ function cartItemHTML(line) {
         '<p class="text-[13px] font-bold leading-snug">' + p.name + '</p>' +
         '<button data-act="remove" data-id="' + p.id + '" class="shrink-0 text-[16px] leading-none text-slate-500 transition hover:text-red-400" aria-label="Удалить">×</button>' +
       '</div>' +
-      '<p class="mt-0.5 text-[11.5px] text-slate-400">' + p.unit + ' · ' + money(p.price) + '</p>' +
+      '<p class="mt-0.5 text-[11.5px] text-slate-400">' + p.unit + ' · ' + money(line.currentPrice) + '</p>' +
       '<div class="mt-2 flex items-center justify-between gap-2">' +
         '<div class="flex items-center gap-1 rounded-lg border border-ink-500 bg-ink-800 p-1">' +
           '<button data-act="dec" data-id="' + p.id + '" class="step-btn grid h-7 w-7 place-items-center rounded-md bg-ink-600 text-[15px] font-black text-slate-200 hover:bg-ink-500">−</button>' +
@@ -513,7 +618,7 @@ function buildOrderPayload() {
     phone: $('#fPhone').value.trim(),
     payment: paymentValue(),
     comment: $('#fComment').value.trim(),
-    items: t.lines.map((l) => ({ id: l.p.id, name: l.p.name, unit: l.p.unit, price: l.p.price, qty: l.qty, sum: l.sum })),
+    items: t.lines.map((l) => ({ id: l.p.id, name: l.p.name, unit: l.p.unit, price: l.currentPrice, qty: l.qty, sum: l.sum })),
     total: t.total,
     weight: Math.round(t.weight * 1000) / 1000,
     positions: t.positions,
@@ -636,7 +741,6 @@ $('#manualOpen').addEventListener('click', () => {
 function openPrice() { $('#priceModal').classList.add('open'); }
 function closePrice() { $('#priceModal').classList.remove('open'); }
 
-$('#priceBtn').addEventListener('click', openPrice);
 $('#priceBtnHero').addEventListener('click', openPrice);
 $('#priceClose').addEventListener('click', closePrice);
 $('#priceModal').addEventListener('click', (e) => { if (e.target.id === 'priceModal') closePrice(); });
@@ -670,7 +774,92 @@ $('#priceForm').addEventListener('submit', async (e) => {
   }
 });
 
-/* ---------------------------------- Старт ---------------------------------- */
+/* ------------------------------- Управление прайсами и контрагентами ------------------------------- */
+const pricingSelector = $('#pricingSelector');
+const priceBtn = $('#priceBtn');
+
+function togglePricingPanel(forceOpen) {
+  const isOpen = forceOpen !== undefined ? forceOpen : !pricingSelector.classList.contains('open');
+  pricingSelector.classList.toggle('open', isOpen);
+  pricingSelector.inert = !isOpen;
+  priceBtn.setAttribute('aria-expanded', String(isOpen));
+}
+
+if (priceBtn) {
+  priceBtn.addEventListener('click', () => {
+    togglePricingPanel();
+    haptic('light');
+  });
+}
+
+// Клик по кнопкам Прайс №1 — №5
+document.querySelectorAll('.tier-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const tier = Number(btn.getAttribute('data-tier'));
+    state.priceTier = tier;
+    
+    // Активный класс для кнопок прайсов
+    document.querySelectorAll('.tier-btn').forEach((b) => {
+      const t = Number(b.getAttribute('data-tier'));
+      if (t === tier) {
+        b.className = 'tier-btn rounded-lg border border-accent-500/50 bg-accent-500/20 px-3 py-1.5 text-[12px] font-bold text-accent-300 transition';
+      } else {
+        b.className = 'tier-btn rounded-lg border border-ink-500 bg-ink-700 px-3 py-1.5 text-[12px] font-semibold text-slate-300 transition hover:border-accent-500/40';
+      }
+    });
+
+    renderProducts();
+    renderCart();
+    toast('Установлен ' + PRICE_TIERS[tier].name);
+    haptic('medium');
+  });
+});
+
+// Клик по тестовым контрагентам
+document.querySelectorAll('.client-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const clientKey = btn.getAttribute('data-client');
+    const client = TEST_CLIENTS[clientKey];
+    if (!client) return;
+
+    state.clientType = clientKey;
+    state.priceTier = client.tier;
+
+    // Подсветка кнопок контрагентов
+    document.querySelectorAll('.client-btn').forEach((b) => {
+      if (b.getAttribute('data-client') === clientKey) {
+        b.className = 'client-btn rounded-lg border border-accent-500/50 bg-accent-500/20 px-3 py-1.5 text-[12px] font-bold text-accent-300 transition';
+      } else {
+        b.className = 'client-btn rounded-lg border border-ink-500 bg-ink-700 px-3 py-1.5 text-[12px] font-semibold text-slate-300 transition hover:border-accent-500/40';
+      }
+    });
+
+    // Автовыбор соответствующего прайса
+    document.querySelectorAll('.tier-btn').forEach((b) => {
+      const t = Number(b.getAttribute('data-tier'));
+      if (t === client.tier) {
+        b.className = 'tier-btn rounded-lg border border-accent-500/50 bg-accent-500/20 px-3 py-1.5 text-[12px] font-bold text-accent-300 transition';
+      } else {
+        b.className = 'tier-btn rounded-lg border border-ink-500 bg-ink-700 px-3 py-1.5 text-[12px] font-semibold text-slate-300 transition hover:border-accent-500/40';
+      }
+    });
+
+    // Автозаполнение полей в форме заказа, если открыта корзина
+    const fShop = $('#fShop');
+    const fAddress = $('#fAddress');
+    const fPhone = $('#fPhone');
+    const fComment = $('#fComment');
+    if (fShop) fShop.value = client.name;
+    if (fAddress) fAddress.value = client.address;
+    if (fPhone) fPhone.value = client.phone;
+    if (fComment) fComment.value = client.comment;
+
+    renderProducts();
+    renderCart();
+    toast('Контрагент: ' + client.name + ' (' + PRICE_TIERS[client.tier].name + ')');
+    hapticOk();
+  });
+});
 $('#heroImg').src = imageUrl(
   'https://images.unsplash.com/photo-1518013046774-42530d715d3b?auto=format&fit=crop&w=1200&q=80',
   'landscape_16_9'

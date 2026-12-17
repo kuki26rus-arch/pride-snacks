@@ -1,0 +1,6 @@
+[1216/224131.174:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[1216/224131.445:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[1216/224131.616:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[1216/224133.540:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[1216/224134.744:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
+[1216/224135.100:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -100
