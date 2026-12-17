@@ -24,16 +24,31 @@ const rawCatalog = (window.CATALOG_DATA && Array.isArray(window.CATALOG_DATA) &&
   : [];
 
 // Динамическое получение категорий из данных каталога
-const uniqueCats = [...new Set(rawCatalog.map(item => item.category).filter(Boolean))];
+const getBaseCategory = (item) => {
+  let catPath = String(item.category || 'Другое');
+  let base = catPath.split('/')[0].trim();
+  base = base.replace(/^\d+\.\s*/, '');
+  
+  if (!base || base === 'Другое' || base === 'Без категории') {
+    const title = String(item.title || item.name || '').toLowerCase();
+    const fishKeywords = ['рыба', 'кальмар', 'анчоус', 'лещ', 'вобла', 'паутинка', 'камбала', 'тунец', 'горбуша'];
+    if (fishKeywords.some(key => title.includes(key))) {
+      return 'Рыба';
+    }
+  }
+  return base || 'Другое';
+};
+
+const uniqueCats = [...new Set(rawCatalog.map(item => getBaseCategory(item)))].filter(c => c !== 'Другое');
 const CATEGORIES = uniqueCats.map(cat => ({
   id: cat,
-  name: cat.replace(/^\d+\.\s*/, '')
+  name: cat
 }));
 
 const PRODUCTS = rawCatalog.map((item, idx) => {
   const id = 'p' + (idx + 1);
   const title = item.title || item.name || 'Товар #' + (idx + 1);
-  const category = item.category || 'Без категории';
+  const category = getBaseCategory(item);
   
   let basePrice = Number(item.price) || Number(item.price_5) || 500;
   
@@ -49,7 +64,12 @@ const PRODUCTS = rawCatalog.map((item, idx) => {
   if (!p3) p3 = Math.round(p5 * 0.90);
   if (!p4) p4 = Math.round(p5 * 0.95);
 
-  const img = item.image || 'assets/logo.png';
+  let img = 'assets/logo-mark.svg';
+  if (item.image) {
+    img = (item.image.startsWith('assets/') || item.image.startsWith('http')) 
+      ? item.image 
+      : 'assets/products/' + item.image;
+  }
   
   return {
     id: id,
@@ -98,11 +118,6 @@ const $ = (sel) => document.querySelector(sel);
 const fmt = (n) => Math.round(n).toLocaleString('ru-RU');
 const money = (n) => fmt(n) + ' ₽';
 const kg = (n) => (Math.round(n * 100) / 100).toLocaleString('ru-RU') + ' кг';
-
-function imageUrl(prompt, size) {
-  if (prompt.startsWith('http') || prompt.startsWith('assets/')) return prompt;
-  return 'https://core-normal.traeapi.us/api/ide/v1/text_to_image?prompt=' + encodeURIComponent(prompt) + '&image_size=' + (size || 'square');
-}
 
 let toastTimer = null;
 function toast(msg) {
@@ -269,7 +284,7 @@ function productCardHTML(p) {
 
   return '<article class="fade-up group relative flex flex-col overflow-hidden rounded-2xl border border-ink-500/70 bg-ink-800/70 shadow-card transition hover:border-accent-500/40">' +
     '<div class="relative aspect-square overflow-hidden bg-ink-700">' +
-      '<img class="card-img h-full w-full object-cover" loading="lazy" alt="' + p.name + '" src="' + p.img + '" onerror="this.src=\'assets/logo.png\'; this.onerror=null;">' +
+      '<img class="card-img h-full w-full object-cover" loading="lazy" alt="' + p.name + '" src="' + p.img + '" onerror="this.src=\'assets/logo-mark.svg\'; this.onerror=null;">' +
       '<span class="absolute left-2 top-2 rounded-lg border px-2 py-1 text-[10.5px] font-black backdrop-blur ' + marginClass + '">маржа +' + p.margin + '%</span>' +
       (p.tag ? '<span class="absolute right-2 top-2 rounded-lg bg-ink-900/85 px-2 py-1 text-[10.5px] font-black text-accent-400 backdrop-blur">' + p.tag + '</span>' : '') +
     '</div>' +
@@ -291,7 +306,7 @@ function bindImageFallbacks() {
   document.querySelectorAll('#products img').forEach((img) => {
     img.addEventListener('error', function handler() {
       img.removeEventListener('error', handler);
-      img.src = 'assets/logo.png';
+      img.src = 'assets/logo-mark.svg';
     });
   });
 }
@@ -326,7 +341,7 @@ function refreshQty(id) {
 function cartItemHTML(line) {
   const p = line.p;
   return '<div class="flex gap-3 rounded-xl border border-ink-500/70 bg-ink-700/40 p-2.5">' +
-    '<img class="h-14 w-14 shrink-0 rounded-lg bg-ink-700 object-cover" loading="lazy" alt="" src="' + p.img + '" onerror="this.src=\'assets/logo.png\'; this.onerror=null;">' +
+    '<img class="h-14 w-14 shrink-0 rounded-lg bg-ink-700 object-cover" loading="lazy" alt="" src="' + p.img + '" onerror="this.src=\'assets/logo-mark.svg\'; this.onerror=null;">' +
     '<div class="min-w-0 flex-1">' +
       '<div class="flex items-start justify-between gap-2">' +
         '<p class="text-[13px] font-bold leading-snug">' + p.name + '</p>' +
@@ -790,10 +805,16 @@ document.querySelectorAll('.client-btn').forEach((btn) => {
     hapticOk();
   });
 });
-$('#heroImg').src = imageUrl(
-  'https://images.unsplash.com/photo-1518013046774-42530d715d3b?auto=format&fit=crop&w=1200&q=80',
-  'landscape_16_9'
-);
+// Поддержка прокрутки категорий колесиком мыши
+const catBox = $('#categories');
+if (catBox) {
+  catBox.addEventListener('wheel', (e) => {
+    if (window.innerWidth < 1024) { // Только для мобильного вида с горизонтальным скроллом
+      e.preventDefault();
+      catBox.scrollLeft += e.deltaY;
+    }
+  });
+}
 
 renderCategories();
 renderProducts();
