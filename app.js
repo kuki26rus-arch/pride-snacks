@@ -25,7 +25,7 @@ const rawCatalog = (window.CATALOG_DATA && Array.isArray(window.CATALOG_DATA) &&
 
 // Динамическое получение категорий из данных каталога
 const getBaseCategory = (item) => {
-  let catPath = String(item.category || 'Другое');
+  let catPath = String(item.category || 'Другое').trim();
   let base = catPath.split('/')[0].trim();
   base = base.replace(/^\d+\.\s*/, '');
   
@@ -39,18 +39,28 @@ const getBaseCategory = (item) => {
   return base || 'Другое';
 };
 
-const uniqueCats = [...new Set(rawCatalog.map(item => getBaseCategory(item)))].filter(c => c !== 'Другое');
+const processedCatalog = rawCatalog.filter(item => {
+  const title = String(item.title || item.name || '').trim();
+  // Игнорируем технические записи "Нет товаров" или пустые
+  if (!title || title === 'Нет товаров') return false;
+  return true;
+});
+
+const uniqueCats = [...new Set(processedCatalog.map(item => getBaseCategory(item)))].filter(c => c !== 'Другое');
 const CATEGORIES = uniqueCats.map(cat => ({
   id: cat,
   name: cat
 }));
 
-const PRODUCTS = rawCatalog.map((item, idx) => {
+const PRODUCTS = processedCatalog.map((item, idx) => {
   const id = 'p' + (idx + 1);
-  const title = item.title || item.name || 'Товар #' + (idx + 1);
+  const title = (item.title || item.name || 'Товар #' + (idx + 1)).split('\n')[0].trim();
   const category = getBaseCategory(item);
   
-  let basePrice = Number(item.price) || Number(item.price_5) || 500;
+  let priceStr = String(item.price || '').replace(/[^\d.,]/g, '').replace(',', '.');
+  let basePrice = parseFloat(priceStr) || 500;
+  
+  if (basePrice <= 0) basePrice = 500;
   
   let p1 = Number(item.price_1) || Math.round(basePrice * 0.78);
   let p2 = Number(item.price_2) || Math.round(basePrice * 0.85);
@@ -66,9 +76,11 @@ const PRODUCTS = rawCatalog.map((item, idx) => {
 
   let img = 'assets/logo-mark.svg';
   if (item.image) {
-    img = (item.image.startsWith('assets/') || item.image.startsWith('http')) 
-      ? item.image 
-      : 'assets/products/' + item.image;
+    if (item.image.startsWith('http') || item.image.startsWith('assets/')) {
+      img = item.image;
+    } else {
+      img = 'assets/products/' + item.image;
+    }
   }
   
   return {
