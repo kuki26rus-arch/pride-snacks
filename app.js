@@ -23,81 +23,17 @@ const rawCatalog = (window.CATALOG_DATA && Array.isArray(window.CATALOG_DATA) &&
   ? window.CATALOG_DATA
   : [];
 
-// Массивы тематических фотографий (по 3-4 разных варианта для чередования)
-const PHOTO_SETS = {
-  fish: [
-    'Salted dried anchovies in a small stoneware bowl',
-    'Fine golden shredded dried squid strips on dark slate',
-    'Thin amber smoked salmon jerky slices on a wooden board'
-  ],
-  bread: [
-    'Crunchy garlic rye bread crouton sticks with salt flakes',
-    'Roasted salted peanuts in a rustic ceramic bowl',
-    'Split shell pistachios scattered across a walnut board',
-    'Golden ridged potato chips in a shallow enamel bowl'
-  ],
-  meat: [
-    'Peppered beef jerky strips on dark parchment',
-    'Thin smoked snack sausages neatly stacked on an oak board',
-    'Paprika dusted chicken jerky chips in a small ceramic dish'
-  ],
-  cheese: [
-    'Golden smoked braided chechil string cheese on a cutting board',
-    'Slender ivory string cheese sticks in a handmade ceramic dish',
-    'Crisp baked cheddar cheese bites on a slate platter'
-  ],
-  kids: [
-    'Colorful translucent fruit gummy bears in a glass bowl',
-    'Striped round fruit lollipops arranged on pastel paper',
-    'Assorted miniature milk chocolate candies with colorful sugar shells'
-  ],
-  other: [
-    'Small salted pretzel twists in a terracotta dish',
-    'Crispy sesame snack crackers on a wooden board',
-    'Bowls of crunchy corn puffs and roasted snack mix'
-  ]
-};
-
-function productPhoto(category, index) {
-  const scenes = PHOTO_SETS[category];
-  return imageUrl(scenes[index % scenes.length] + ', close-up commercial food photography, warm side lighting, sharp texture, no text or packaging', 'square');
-}
-
-// Улучшенная классификация товаров по вкладкам категорий с учетом ключевых слов
-const CATEGORIES = [
-  { id: 'fish', name: 'Рыбные снеки' },
-  { id: 'meat', name: 'Мясные закуски' },
-  { id: 'bread', name: 'Гренки и орехи' },
-  { id: 'cheese', name: 'Сырные снеки' },
-  { id: 'kids', name: 'Детские сладости (шоубоксы)' },
-  { id: 'other', name: 'Другие закуски' }
-];
-
-const CATEGORY_RULES = [
-  ['kids', /мармелад|жвач|жевательн|конфет|леден(?:ец|ц)|шоколад|шоу[ -]?бокс|драже|желейн|карамел|чупа|киндер|love is|chunga|детск|кассов/],
-  ['bread', /грен(?:к|ок)|сухар|кириеш|орех|арахис|фисташ|миндал|фундук|кешью|кукуруз/],
-  ['fish', /рыб|кальмар|анчоус|лещ|вобл|паутинк|лосос|щук|икр[аыуя]|камбал|тун(?:ец|ц)|полосатик|путассу|кою|осьминог|кревет|горбуш|минта[йя]|корюш|ставрид|тарань/],
-  ['meat', /мяс|колбас|джерк|jerky|куриц|курин|свин|говяж|говядин|индей|бастурм|суджук|салями|кабанос|сосиск|балык|карбонад|охотничь/],
-  ['cheese', /чечил|косичк|сулугуни|(?:^|[^а-я])сыр(?:$|[^а-я]|н|[аоуы](?:$|[^а-я]))/],
-  ['bread', /чипс/]
-];
-
-function mapCategory(category, title) {
-  for (const value of [title, category]) {
-    const text = String(value || '').toLowerCase().replace(/ё/g, 'е');
-    // Вкусовая добавка не определяет тип: «чипсы со вкусом сыра».
-    const base = text.split(/\s+(?:со? вкусом|с ароматом|со?\s)/)[0].trim();
-    const rule = CATEGORY_RULES.find(([, pattern]) => pattern.test(base)) ||
-      CATEGORY_RULES.find(([, pattern]) => pattern.test(text));
-    if (rule) return rule[0];
-  }
-  return 'other';
-}
+// Динамическое получение категорий из данных каталога
+const uniqueCats = [...new Set(rawCatalog.map(item => item.category).filter(Boolean))];
+const CATEGORIES = uniqueCats.map(cat => ({
+  id: cat,
+  name: cat.replace(/^\d+\.\s*/, '')
+}));
 
 const PRODUCTS = rawCatalog.map((item, idx) => {
   const id = 'p' + (idx + 1);
   const title = item.title || item.name || 'Товар #' + (idx + 1);
-  const catCode = mapCategory(item.category, title);
+  const category = item.category || 'Без категории';
   
   let basePrice = Number(item.price) || Number(item.price_5) || 500;
   
@@ -113,13 +49,13 @@ const PRODUCTS = rawCatalog.map((item, idx) => {
   if (!p3) p3 = Math.round(p5 * 0.90);
   if (!p4) p4 = Math.round(p5 * 0.95);
 
-  const img = productPhoto(catCode, idx);
+  const img = item.image || 'assets/logo.png';
   
   return {
     id: id,
-    cat: catCode,
+    cat: category,
     name: title,
-    unit: 'Упаковка / фасовка',
+    unit: item.unit || 'Упаковка / фасовка',
     prices: {
       1: p1,
       2: p2,
@@ -128,8 +64,8 @@ const PRODUCTS = rawCatalog.map((item, idx) => {
       5: p5
     },
     price: p5,
-    weight: 0.5,
-    margin: 100,
+    weight: Number(item.weight) || 0.5,
+    margin: Number(item.margin) || 100,
     tag: idx < 10 ? 'Хит' : '',
     img: img
   };
@@ -333,7 +269,7 @@ function productCardHTML(p) {
 
   return '<article class="fade-up group relative flex flex-col overflow-hidden rounded-2xl border border-ink-500/70 bg-ink-800/70 shadow-card transition hover:border-accent-500/40">' +
     '<div class="relative aspect-square overflow-hidden bg-ink-700">' +
-      '<img class="card-img h-full w-full object-cover" loading="lazy" alt="' + p.name + '" data-fallback="' + p.name.slice(0, 1) + '" src="' + imageUrl(p.img, 'square') + '">' +
+      '<img class="card-img h-full w-full object-cover" loading="lazy" alt="' + p.name + '" src="' + p.img + '" onerror="this.src=\'assets/logo.png\'; this.onerror=null;">' +
       '<span class="absolute left-2 top-2 rounded-lg border px-2 py-1 text-[10.5px] font-black backdrop-blur ' + marginClass + '">маржа +' + p.margin + '%</span>' +
       (p.tag ? '<span class="absolute right-2 top-2 rounded-lg bg-ink-900/85 px-2 py-1 text-[10.5px] font-black text-accent-400 backdrop-blur">' + p.tag + '</span>' : '') +
     '</div>' +
@@ -352,16 +288,10 @@ function productCardHTML(p) {
 }
 
 function bindImageFallbacks() {
-  document.querySelectorAll('#products img[data-fallback]').forEach((img) => {
+  document.querySelectorAll('#products img').forEach((img) => {
     img.addEventListener('error', function handler() {
       img.removeEventListener('error', handler);
-      const box = img.parentElement;
-      img.remove();
-      box.style.background = 'linear-gradient(135deg,#1E222B,#2C333F)';
-      const span = document.createElement('span');
-      span.className = 'absolute inset-0 grid place-items-center text-[40px] font-black text-ink-500';
-      span.textContent = img.getAttribute('data-fallback') || '?';
-      box.appendChild(span);
+      img.src = 'assets/logo.png';
     });
   });
 }
@@ -396,7 +326,7 @@ function refreshQty(id) {
 function cartItemHTML(line) {
   const p = line.p;
   return '<div class="flex gap-3 rounded-xl border border-ink-500/70 bg-ink-700/40 p-2.5">' +
-    '<img class="h-14 w-14 shrink-0 rounded-lg bg-ink-700 object-cover" loading="lazy" alt="" src="' + imageUrl(p.img, 'square') + '">' +
+    '<img class="h-14 w-14 shrink-0 rounded-lg bg-ink-700 object-cover" loading="lazy" alt="" src="' + p.img + '" onerror="this.src=\'assets/logo.png\'; this.onerror=null;">' +
     '<div class="min-w-0 flex-1">' +
       '<div class="flex items-start justify-between gap-2">' +
         '<p class="text-[13px] font-bold leading-snug">' + p.name + '</p>' +
