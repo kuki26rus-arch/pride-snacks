@@ -245,7 +245,81 @@
       </div>
 
       <div class="relative">
-   <div id="heroImg" class="h-[210px] w-full rounded-2xl border border-ink-500/70 shadow-card sm:h-[300px] lg:h-[380px] flex items-center justify-center bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950 p-6">
+<div id="heroImg" class="h-[210px] w-full rounded-2xl border border-ink-500/70 shadow-card sm:h-[300px] lg:h-[380px] flex items-center justify-center bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950 p-6">
+  <svg viewBox="0 0 500 500" class="h-[160px] w-[160px] sm:h-[220px] sm:w-[220px] lg:h-[270px] lg:w-[270px] drop-shadow-2xl">
+    <defs>
+      <path id="topArc" d="M 85,245 A 165,165 0 0,1 415,245" fill="none"/>
+      <path id="bottomArc" d="M 65,260 A 188,188 0 0,0 435,260" fill="none"/>
+      <linearGradient id="laurelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#c9b458"/>
+        <stop offset="50%" stop-color="#a8943e"/>
+        <stop offset="100%" stop-color="#877529"/>
+      </linearGradient>
+      <polygon id="star" points="0,-10 2.9,-3.1 10,-3.1 4.2,1.2 6.4,8.1 0,3.8 -6.4,8.1 -4.2,1.2 -10,-3.1 -2.9,-3.1"/>
+    </defs>
+    <circle cx="250" cy="250" r="238" fill="#f7f5ef" stroke="#c9b458" stroke-width="5"/>
+    <circle cx="250" cy="250" r="228" fill="none" stroke="#182b49" stroke-width="1.5" stroke-opacity="0.25"/>
+    <use href="#star" x="116" y="198" fill="#182b49" transform="scale(1.45) translate(-36,-61)"/>
+    <use href="#star" x="384" y="198" fill="#182b49" transform="scale(1.45) translate(-119,-61)"/>
+    <text font-family="Georgia, serif" font-weight="900" font-size="68" fill="#182b49" letter-spacing="4">
+      <textPath href="#topArc" startOffset="50%" text-anchor="middle">PRIDE</textPath>
+    </text>
+    <g fill="#182b49">
+      <use href="#star" transform="translate(192, 168) scale(0.55)"/>
+      <use href="#star" transform="translate(216, 159) scale(0.8)"/>
+      <use href="#star" transform="translate(250, 154) scale(1.1)"/>
+      <use href="#star" transform="translate(284, 159) scale(0.8)"/>
+      <use href="#star" transform="translate(308, 168) scale(0.55)"/>
+    </g>
+    <g transform="translate(250, 262)">
+      <path d="M -52,-52 C -32,-78 15,-82 58,-66 C 75,-60 88,-52 92,-47 C 85,-39 68,-33 48,-31 C 32,-29 18,-23 8,-10 C -4,6 -8,28 -3,50 C 0,63 7,72 16,78 C 4,76 -6,74 -15,78 C -24,82 -31,90 -37,98 C -40,86 -40,73 -36,61 C -46,66 -56,72 -66,77 C -60,64 -53,53 -44,45 C -54,23 -56,-4 -48,-28 C -56,-25 -65,-20 -73,-12 C -73,-27 -65,-41 -52,-52 Z" fill="#182b49"/>
+      <path d="M 38,-65 C 33,-52 34,-39 40,-31" fill="none" stroke="#f7f5ef" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M -38,-48 C -22,-65 5,-68 25,-63" fill="none" stroke="#f7f5ef" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M -42,-16 C -35,5 -33,24 -36,40" fill="none" stroke="#f7f5ef" stroke-width="3" stroke-linecap="round"/>
+      <path d="M -5,-12 C 6,-15 16,-14 23,-10 C 14,-5 5,-3 -4,-4 Z" fill="#182b49"/>
+      <circle cx="66" cy="-52" r="4.2" fill="#f7f5ef"/>
+      <circle cx="67.2" cy="-52" r="1.8" fill="#182b49"/>
+    </g>
+    <g fill="url(#laurelGrad)" stroke="#182b49" stroke-width="1.6" stroke-linejoin="round">
+      <ellipse cx="148" cy="212" rx="7" ry="16" transform="rotate(-18 148 212)"/>
+      <ellipse cx="136" cy="238" rx="7.5" ry="17" transform="rotate(-28 136 238)"/>
+      <ellipse cx="130" cy="268" rx="8" ry="18" transform="rotate(-38 130 268)"/>
+      <ellipse cx="132" cy="299" rx="8" ry="18" transform="rotate(-50 132 299)"/>
+      <ellipse cx="143" cy="329" rx="8" ry="18" transform="rotate(-62 143 329)"/>
+      <ellipse cx="163" cy="355" rx="8" ry="18" transform="rotate(-74 163 355)"/>
+      <ellipse cx="190" cy="375" rx="7.5" ry="17" transform="rotate(-84 190 375)"/>
+      <ellipse cx="164" cy="198" rx="6" ry="14" transform="rotate(15 164 198)"/>
+      <ellipse cx="158" cy="224" rx="6.5" ry="15" transform="rotate(8 158 224)"/>
+      <ellipse cx="154" cy="252" rx="7" ry="16" transform="rotate(-2 154 252)"/>
+      <ellipse cx="155" cy="280" rx="7" ry="16" transform="rotate(-14 155 280)"/>
+      <ellipse cx="163" cy="307" rx="7" ry="16" transform="rotate(-26 163 307)"/>
+      <ellipse cx="178" cy="332" rx="7" ry="16" transform="rotate(-38 178 332)"/>
+      <ellipse cx="199" cy="352" rx="6.5" ry="15" transform="rotate(-50 199 352)"/>
+      <ellipse cx="223" cy="366" rx="6" ry="14" transform="rotate(-62 223 366)"/>
+    </g>
+    <g fill="url(#laurelGrad)" stroke="#182b49" stroke-width="1.6" stroke-linejoin="round" transform="translate(500,0) scale(-1,1)">
+      <ellipse cx="148" cy="212" rx="7" ry="16" transform="rotate(-18 148 212)"/>
+      <ellipse cx="136" cy="238" rx="7.5" ry="17" transform="rotate(-28 136 238)"/>
+      <ellipse cx="130" cy="268" rx="8" ry="18" transform="rotate(-38 130 268)"/>
+      <ellipse cx="132" cy="299" rx="8" ry="18" transform="rotate(-50 132 299)"/>
+      <ellipse cx="143" cy="329" rx="8" ry="18" transform="rotate(-62 143 329)"/>
+      <ellipse cx="163" cy="355" rx="8" ry="18" transform="rotate(-74 163 355)"/>
+      <ellipse cx="190" cy="375" rx="7.5" ry="17" transform="rotate(-84 190 375)"/>
+      <ellipse cx="164" cy="198" rx="6" ry="14" transform="rotate(15 164 198)"/>
+      <ellipse cx="158" cy="224" rx="6.5" ry="15" transform="rotate(8 158 224)"/>
+      <ellipse cx="154" cy="252" rx="7" ry="16" transform="rotate(-2 154 252)"/>
+      <ellipse cx="155" cy="280" rx="7" ry="16" transform="rotate(-14 155 280)"/>
+      <ellipse cx="163" cy="307" rx="7" ry="16" transform="rotate(-26 163 307)"/>
+      <ellipse cx="178" cy="332" rx="7" ry="16" transform="rotate(-38 178 332)"/>
+      <ellipse cx="199" cy="352" rx="6.5" ry="15" transform="rotate(-50 199 352)"/>
+      <ellipse cx="223" cy="366" rx="6" ry="14" transform="rotate(-62 223 366)"/>
+    </g>
+    <path d="M 222,376 Q 236,386 250,374 Q 264,386 278,376" fill="none" stroke="#182b49" stroke-width="3" stroke-linecap="round"/>
+    <text font-family="Georgia, serif" font-weight="800" font-size="27" fill="#182b49" letter-spacing="1.2">
+      <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">Russian Snack Company</textPath>
+    </text>
+  </svg>
+</div>
   <img src="assets/logo.svg" alt="PRIDE — Russian Snack Company" class="h-[150px] w-[150px] sm:h-[210px] sm:w-[210px] lg:h-[260px] lg:w-[260px] object-contain drop-shadow-2xl">
 </div>
 
