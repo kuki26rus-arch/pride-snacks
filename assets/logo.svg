@@ -1,1 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 302"  role="img" aria-label="PRIDE — Russian Snack Company"><style>:root{--gold:#D9A94E;--gold1:#F0CB84;--gold2:#A8791F;--ink:#F3E9D2}</style><defs><g id="pride-branch"><ellipse cx="55.3" cy="42.79" rx="7.92" ry="3.24" fill="var(--gold)" transform="rotate(-102 55.3 42.79)"/><ellipse cx="46.46" cy="59.06" rx="9.35" ry="3.82" fill="var(--gold)" transform="rotate(-168.6 46.46 59.06)"/><ellipse cx="33.07" cy="71.87" rx="10.64" ry="4.35" fill="var(--gold)" transform="rotate(-131.2 33.07 71.87)"/><ellipse cx="33.29" cy="90.39" rx="11.66" ry="4.77" fill="var(--gold)" transform="rotate(-197.8 33.29 90.39)"/><ellipse cx="27.85" cy="108.09" rx="12.31" ry="5.04" fill="var(--gold)" transform="rotate(-160.4 27.85 108.09)"/><ellipse cx="37.08" cy="124.15" rx="12.54" ry="5.13" fill="var(--gold)" transform="rotate(-227 37.08 124.15)"/><ellipse cx="40.97" cy="142.26" rx="12.31" ry="5.04" fill="var(--gold)" transform="rotate(-189.6 40.97 142.26)"/><ellipse cx="56.86" cy="151.78" rx="11.66" ry="4.77" fill="var(--gold)" transform="rotate(-256.2 56.86 151.78)"/><ellipse cx="69.09" cy="165.69" rx="10.64" ry="4.35" fill="var(--gold)" transform="rotate(-218.8 69.09 165.69)"/><ellipse cx="87.6" cy="166.25" rx="9.35" ry="3.82" fill="var(--gold)" transform="rotate(-285.4 87.6 166.25)"/><ellipse cx="105.06" cy="172.42" rx="7.92" ry="3.24" fill="var(--gold)" transform="rotate(-248 105.06 172.42)"/><path d="M 62.44 51.93 A 61 61 0 0 0 104.26 160.85" fill="none" stroke="var(--gold)" stroke-width="2.1" stroke-linecap="round"/></g><linearGradient id="goldgrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#A8791F"/><stop offset="0.55" stop-color="#F0CB84"/><stop offset="1" stop-color="#A8791F"/></linearGradient></defs><path id="pride-arc" d="M 89.45 86.1 A 152 152 0 0 1 250.55 86.1" fill="none"/><polygon points="65.62,106.57 67.5,101.66 72.75,101.39 68.66,98.08 70.02,93 65.62,95.87 61.21,93 62.57,98.08 58.48,101.39 63.73,101.66" fill="var(--ink)"/><polygon points="274.38,106.57 276.27,101.66 281.52,101.39 277.43,98.08 278.79,93 274.38,95.87 269.98,93 271.34,98.08 267.25,101.39 272.5,101.66" fill="var(--ink)"/><text font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="700" letter-spacing="4" fill="var(--ink)"><textPath href="#pride-arc" startOffset="50%" text-anchor="middle">PRIDE</textPath></text><g transform="translate(54 32) scale(1.16)"><use href="#pride-branch" transform="translate(200 0) scale(-1 1)"/><use href="#pride-branch"/><polygon points="126.76,54.29 127.87,51.2 131.15,51.1 128.56,49.09 129.48,45.93 126.76,47.78 124.04,45.93 124.96,49.09 122.37,51.1 125.65,51.2" fill="var(--ink)"/><polygon points="113.79,50.71 115.24,46.69 119.51,46.55 116.13,43.93 117.33,39.82 113.79,42.23 110.25,39.82 111.45,43.93 108.06,46.55 112.34,46.69" fill="var(--ink)"/><polygon points="100,49.6 101.59,45.18 106.28,45.04 102.57,42.17 103.88,37.66 100,40.3 96.12,37.66 97.43,42.17 93.72,45.04 98.41,45.18" fill="var(--ink)"/><polygon points="86.21,50.71 87.66,46.69 91.94,46.55 88.55,43.93 89.75,39.82 86.21,42.23 82.67,39.82 83.87,43.93 80.49,46.55 84.76,46.69" fill="var(--ink)"/><polygon points="73.24,54.29 74.35,51.2 77.63,51.1 75.04,49.09 75.96,45.93 73.24,47.78 70.52,45.93 71.44,49.09 68.85,51.1 72.13,51.2" fill="var(--ink)"/><path d="M 24 26 C 24 15 36 6 53 6 C 72 6 88 15 96 26 C 88 37 72 46 53 46 C 36 46 24 37 24 26 Z M 26 26 L 2 9 C 8 21 8 31 2 43 Z M 38 9 C 43 -1 61 -1 71 7 C 58 3 47 4 38 9 Z M 62 33 C 71 37 74 44 70 49 C 65 45 62 38 62 33 Z M 84 22 a 2.9 2.9 0 1 0 0.1 0 Z" fill="var(--ink)" fill-rule="evenodd" transform="translate(55.9 78.4) scale(0.9)"/></g><text x="170" y="276" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-style="italic" fill="var(--ink)">Russian Snack Company</text></svg>
+<svg xmlns="http://w3.org" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <!-- Дуги для текста -->
+    <path id="topArc" d="M 85,245 A 165,165 0 0,1 415,245" fill="none"/>
+    <path id="bottomArc" d="M 65,260 A 188,188 0 0,0 435,260" fill="none"/>
+    
+    <!-- Градиент для колосьев/лавра как на этикетке -->
+    <linearGradient id="laurelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c9b458"/>
+      <stop offset="50%" stop-color="#a8943e"/>
+      <stop offset="100%" stop-color="#877529"/>
+    </linearGradient>
+
+    <!-- Шаблон пятиконечной звезды -->
+    <polygon id="star" points="0,-10 2.9,-3.1 10,-3.1 4.2,1.2 6.4,8.1 0,3.8 -6.4,8.1 -4.2,1.2 -10,-3.1 -2.9,-3.1"/>
+  </defs>
+
+  <!-- Светлая круглая/щитовая подложка для идеального контраста на тёмном сайте -->
+  <circle cx="250" cy="250" r="238" fill="#f7f5ef" stroke="#c9b458" stroke-width="5"/>
+  <circle cx="250" cy="250" r="228" fill="none" stroke="#182b49" stroke-width="1.5" stroke-opacity="0.25"/>
+
+  <!-- Звёзды по бокам от PRIDE -->
+  <use href="#star" x="116" y="198" fill="#182b49" transform="scale(1.45) translate(-36,-61)"/>
+  <use href="#star" x="384" y="198" fill="#182b49" transform="scale(1.45) translate(-119,-61)"/>
+
+  <!-- Верхний текст PRIDE по дуге -->
+  <text font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="68" fill="#182b49" letter-spacing="4">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">PRIDE</textPath>
+  </text>
+
+  <!-- 5 звёзд над рыбой (от малых к центральной крупной) -->
+  <g fill="#182b49">
+    <use href="#star" transform="translate(192, 168) scale(0.55)"/>
+    <use href="#star" transform="translate(216, 159) scale(0.8)"/>
+    <use href="#star" transform="translate(250, 154) scale(1.1)"/>
+    <use href="#star" transform="translate(284, 159) scale(0.8)"/>
+    <use href="#star" transform="translate(308, 168) scale(0.55)"/>
+  </g>
+
+  <!-- Силуэт рыбы в центре (точная пластика изгиба) -->
+  <g transform="translate(250, 262)">
+    <!-- Основное тело рыбы -->
+    <path d="M -52,-52 
+             C -32,-78 15,-82 58,-66 
+             C 75,-60 88,-52 92,-47 
+             C 85,-39 68,-33 48,-31 
+             C 32,-29 18,-23 8,-10 
+             C -4,6 -8,28 -3,50 
+             C 0,63 7,72 16,78 
+             C 4,76 -6,74 -15,78 
+             C -24,82 -31,90 -37,98 
+             C -40,86 -40,73 -36,61 
+             C -46,66 -56,72 -66,77 
+             C -60,64 -53,53 -44,45 
+             C -54,23 -56,-4 -48,-28 
+             C -56,-25 -65,-20 -73,-12 
+             C -73,-27 -65,-41 -52,-52 Z" 
+          fill="#182b49"/>
+
+    <!-- Белые акцентные линии жабр, спинного и брюшного плавников как на печати -->
+    <path d="M 38,-65 C 33,-52 34,-39 40,-31" fill="none" stroke="#f7f5ef" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M -38,-48 C -22,-65 5,-68 25,-63" fill="none" stroke="#f7f5ef" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M -42,-16 C -35,5 -33,24 -36,40" fill="none" stroke="#f7f5ef" stroke-width="3" stroke-linecap="round"/>
+    <path d="M -5,-12 C 6,-15 16,-14 23,-10 C 14,-5 5,-3 -4,-4 Z" fill="#182b49"/>
+    
+    <!-- Глаз рыбы -->
+    <circle cx="66" cy="-52" r="4.2" fill="#f7f5ef"/>
+    <circle cx="67.2" cy="-52" r="1.8" fill="#182b49"/>
+  </g>
+
+  <!-- Лавровый венок (левая ветвь) -->
+  <g fill="url(#laurelGrad)" stroke="#182b49" stroke-width="1.6" stroke-linejoin="round">
+    <!-- Внешние листья слева -->
+    <ellipse cx="148" cy="212" rx="7" ry="16" transform="rotate(-18 148 212)"/>
+    <ellipse cx="136" cy="238" rx="7.5" ry="17" transform="rotate(-28 136 238)"/>
+    <ellipse cx="130" cy="268" rx="8" ry="18" transform="rotate(-38 130 268)"/>
+    <ellipse cx="132" cy="299" rx="8" ry="18" transform="rotate(-50 132 299)"/>
+    <ellipse cx="143" cy="329" rx="8" ry="18" transform="rotate(-62 143 329)"/>
+    <ellipse cx="163" cy="355" rx="8" ry="18" transform="rotate(-74 163 355)"/>
+    <ellipse cx="190" cy="375" rx="7.5" ry="17" transform="rotate(-84 190 375)"/>
+    <!-- Внутренние листья слева -->
+    <ellipse cx="164" cy="198" rx="6" ry="14" transform="rotate(15 164 198)"/>
+    <ellipse cx="158" cy="224" rx="6.5" ry="15" transform="rotate(8 158 224)"/>
+    <ellipse cx="154" cy="252" rx="7" ry="16" transform="rotate(-2 154 252)"/>
+    <ellipse cx="155" cy="280" rx="7" ry="16" transform="rotate(-14 155 280)"/>
+    <ellipse cx="163" cy="307" rx="7" ry="16" transform="rotate(-26 163 307)"/>
+    <ellipse cx="178" cy="332" rx="7" ry="16" transform="rotate(-38 178 332)"/>
+    <ellipse cx="199" cy="352" rx="6.5" ry="15" transform="rotate(-50 199 352)"/>
+    <ellipse cx="223" cy="366" rx="6" ry="14" transform="rotate(-62 223 366)"/>
+  </g>
+
+  <!-- Лавровый венок (правая ветвь — зеркальная) -->
+  <g fill="url(#laurelGrad)" stroke="#182b49" stroke-width="1.6" stroke-linejoin="round" transform="translate(500,0) scale(-1,1)">
+    <!-- Внешние листья справа -->
+    <ellipse cx="148" cy="212" rx="7" ry="16" transform="rotate(-18 148 212)"/>
+    <ellipse cx="136" cy="238" rx="7.5" ry="17" transform="rotate(-28 136 238)"/>
+    <ellipse cx="130" cy="268" rx="8" ry="18" transform="rotate(-38 130 268)"/>
+    <ellipse cx="132" cy="299" rx="8" ry="18" transform="rotate(-50 132 299)"/>
+    <ellipse cx="143" cy="329" rx="8" ry="18" transform="rotate(-62 143 329)"/>
+    <ellipse cx="163" cy="355" rx="8" ry="18" transform="rotate(-74 163 355)"/>
+    <ellipse cx="190" cy="375" rx="7.5" ry="17" transform="rotate(-84 190 375)"/>
+    <!-- Внутренние листья справа -->
+    <ellipse cx="164" cy="198" rx="6" ry="14" transform="rotate(15 164 198)"/>
+    <ellipse cx="158" cy="224" rx="6.5" ry="15" transform="rotate(8 158 224)"/>
+    <ellipse cx="154" cy="252" rx="7" ry="16" transform="rotate(-2 154 252)"/>
+    <ellipse cx="155" cy="280" rx="7" ry="16" transform="rotate(-14 155 280)"/>
+    <ellipse cx="163" cy="307" rx="7" ry="16" transform="rotate(-26 163 307)"/>
+    <ellipse cx="178" cy="332" rx="7" ry="16" transform="rotate(-38 178 332)"/>
+    <ellipse cx="199" cy="352" rx="6.5" ry="15" transform="rotate(-50 199 352)"/>
+    <ellipse cx="223" cy="366" rx="6" ry="14" transform="rotate(-62 223 366)"/>
+  </g>
+
+  <!-- Нижний декоративный завиток (фигурная скобка) под венком -->
+  <path d="M 222,376 Q 236,386 250,374 Q 264,386 278,376" fill="none" stroke="#182b49" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Нижний текст Russian Snack Company по дуге -->
+  <text font-family="Georgia, 'Times New Roman', serif" font-weight="800" font-size="27" fill="#182b49" letter-spacing="1.2">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">Russian Snack Company</textPath>
+  </text>
+</svg>
+
